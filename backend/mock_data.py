@@ -4,11 +4,6 @@ from .modelos import Evento
 
 
 def carregar_eventos_mock() -> list[Evento]:
-    """
-    Eventos ao longo de um dia (horário em minutos desde 00:00).
-
-    Ex.: 8:00 -> 480, 9:30 -> 570.
-    """
     return [
         Evento(1, "Cálculo I", 480, 570),  # 08:00-09:30
         Evento(2, "Programação I", 540, 630),  # 09:00-10:30

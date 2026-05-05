@@ -6,12 +6,6 @@ T = TypeVar("T")
 
 
 class MinHeap(Generic[T]):
-    """
-    Min-Heap (Fila de Prioridade) implementado do zero.
-
-    - Estrutura interna: lista (array) representando uma árvore binária completa.
-    - Ordem: pelo menor "valor de chave" (key(item)).
-    """
 
     def __init__(
         self,

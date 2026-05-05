@@ -1,20 +1,25 @@
-from commit2.backend.mock_data import carregar_eventos_mock
-from commit2.backend.min_heap import MinHeap
+from __future__ import annotations
+
+from commit3.backend.interval_partitioning import particionar_intervalos
+from commit3.backend.mock_data import carregar_eventos_mock
+
+
+def _fmt(minutos: int) -> str:
+    h = minutos // 60
+    m = minutos % 60
+    return f"{h:02d}:{m:02d}"
 
 
 def main() -> None:
     eventos = carregar_eventos_mock()
-    for e in eventos:
-        print(
-            f"[{e.id}] {e.nome_disciplina} "
-            f"({e.horario_inicio} -> {e.horario_fim})"
-        )
+    salas = particionar_intervalos(eventos)
 
-    print("\n--- Teste MinHeap (ordenando por horario_fim) ---")
-    heap = MinHeap(eventos, key=lambda ev: ev.horario_fim)
-    while not heap.is_empty():
-        ev = heap.extrair_min()
-        print(f"{ev.nome_disciplina}: termina em {ev.horario_fim}")
+    print(f"Total de salas necessárias: {len(salas)}\n")
+    for sala_id in sorted(salas.keys()):
+        print(f"Sala {sala_id}:")
+        for e in salas[sala_id]:
+            print(f"  - {_fmt(e.horario_inicio)}-{_fmt(e.horario_fim)}  {e.nome_disciplina}")
+        print()
 
 
 if __name__ == "__main__":
