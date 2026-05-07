@@ -13,7 +13,7 @@ class _SalaNoHeap:
 
 
 def particionar_intervalos(eventos: list[Evento]) -> dict[int, list[Evento]]:
-  
+
     eventos_ordenados = sorted(eventos, key=lambda e: e.horario_inicio)
 
     salas: dict[int, list[Evento]] = {}

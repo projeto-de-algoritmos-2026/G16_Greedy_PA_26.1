@@ -45,12 +45,7 @@ class MinHeap(Generic[T]):
             self._sift_down(0)
         return minimo
 
-    # -----------------------
-    # Implementação interna
-    # -----------------------
-
     def _heapify(self) -> None:
-        # Último nó interno: parent do último elemento
         n = len(self._a)
         if n <= 1:
             return

@@ -4,6 +4,7 @@ from .modelos import Evento
 
 
 def carregar_eventos_mock() -> list[Evento]:
+
     return [
         Evento(1, "Cálculo I", 480, 570),  # 08:00-09:30
         Evento(2, "Programação I", 540, 630),  # 09:00-10:30
