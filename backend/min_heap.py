@@ -9,9 +9,9 @@ class MinHeap(Generic[T]):
 
     def __init__(
         self,
-        items: Iterable[T] | None = None,
         *,
-        key: Callable[[T], int | float] = lambda x: x,  # type: ignore[assignment]
+        key: Callable[[T], int | float],
+        items: Iterable[T] | None = None,
     ) -> None:
         self._a: list[T] = []
         self._key = key
@@ -78,4 +78,3 @@ class MinHeap(Generic[T]):
                 i = menor
             else:
                 break
-

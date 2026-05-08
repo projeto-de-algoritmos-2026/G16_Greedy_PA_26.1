@@ -1,13 +1,16 @@
 from __future__ import annotations
 
-from flask import Flask, jsonify, request
+import os
 
-from commit4.backend.interval_partitioning import particionar_intervalos
-from commit4.backend.mock_data import carregar_eventos_mock
-from commit4.backend.modelos import Evento
+from flask import Flask, jsonify, request, send_from_directory
+
+from backend.interval_partitioning import particionar_intervalos
+from backend.mock_data import carregar_eventos_mock
+from backend.modelos import Evento
 
 app = Flask(__name__)
 
+ROOT = os.path.dirname(os.path.abspath(__file__))
 
 EVENTOS: list[Evento] = carregar_eventos_mock()
 
@@ -19,6 +22,25 @@ def _evento_to_dict(e: Evento) -> dict:
         "horario_inicio": e.horario_inicio,
         "horario_fim": e.horario_fim,
     }
+
+
+@app.get("/")
+def index():
+    return send_from_directory(os.path.join(ROOT, "frontend"), "index.html")
+
+
+@app.get("/script.js")
+def script_js():
+    return send_from_directory(
+        os.path.join(ROOT, "frontend"),
+        "script.js",
+        mimetype="application/javascript",
+    )
+
+
+@app.get("/eventos")
+def get_eventos():
+    return jsonify({"eventos": [_evento_to_dict(e) for e in EVENTOS]})
 
 
 @app.get("/salas")
@@ -57,4 +79,3 @@ def post_evento():
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)
-
