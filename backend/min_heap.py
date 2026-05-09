@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Callable, Generic, Iterable, TypeVar
+from typing import Any, Callable, Generic, Iterable, TypeVar
 
 T = TypeVar("T")
 
@@ -10,7 +10,7 @@ class MinHeap(Generic[T]):
     def __init__(
         self,
         *,
-        key: Callable[[T], int | float],
+        key: Callable[[T], Any],
         items: Iterable[T] | None = None,
     ) -> None:
         self._a: list[T] = []

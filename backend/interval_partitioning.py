@@ -17,7 +17,7 @@ def particionar_intervalos(eventos: list[Evento]) -> dict[int, list[Evento]]:
     eventos_ordenados = sorted(eventos, key=lambda e: e.horario_inicio)
 
     salas: dict[int, list[Evento]] = {}
-    heap = MinHeap(key=lambda s: s.horario_fim)
+    heap = MinHeap(key=lambda s: (s.horario_fim, s.sala_id))
     prox_sala_id = 1
 
     for ev in eventos_ordenados:

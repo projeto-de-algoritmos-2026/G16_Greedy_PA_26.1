@@ -36,7 +36,7 @@
       }
 
       main {
-        max-width: 1100px;
+        max-width: 1200px;
         margin: 0 auto;
         padding: 18px 20px 28px;
         display: grid;
@@ -94,7 +94,7 @@
         gap: 10px;
       }
 
-      button {
+      #form-evento button[type="submit"] {
         width: 100%;
         border: 0;
         border-radius: 10px;
@@ -106,7 +106,7 @@
         cursor: pointer;
       }
 
-      button:disabled {
+      #form-evento button[type="submit"]:disabled {
         opacity: 0.55;
         cursor: not-allowed;
       }
@@ -139,7 +139,15 @@
         color: #166534;
       }
 
-      ul {
+      .eventos-scroll {
+        max-height: 500px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 6px;
+        margin-top: 4px;
+      }
+
+      .eventos-scroll ul {
         list-style: none;
         padding: 0;
         margin: 0;
@@ -147,11 +155,20 @@
         gap: 8px;
       }
 
-      li {
+      .eventos-scroll li {
         border: 1px solid var(--border);
         border-radius: 12px;
         padding: 10px 12px;
         background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .evento-info {
+        min-width: 0;
+        flex: 1;
       }
 
       .title {
@@ -163,6 +180,159 @@
         margin-top: 4px;
         color: var(--muted);
         font-size: 12px;
+      }
+
+      .btn-excluir {
+        flex-shrink: 0;
+        width: auto;
+        border: 0;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 650;
+        background: var(--danger);
+        color: white;
+        cursor: pointer;
+      }
+
+      .btn-excluir:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .salas-resumo {
+        margin: 0 0 12px;
+        font-size: 14px;
+      }
+
+      .salas-resumo strong {
+        font-weight: 750;
+      }
+
+      .salas-board {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 12px;
+      }
+
+      .sala-col {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        background: #fff;
+        min-height: 120px;
+      }
+
+      .sala-col h3 {
+        margin: 0 0 10px;
+        font-size: 14px;
+        font-weight: 750;
+      }
+
+      .aula-item {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px;
+        margin-bottom: 8px;
+        background: #fafafa;
+      }
+
+      .aula-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .gantt-card h2 {
+        margin-bottom: 8px;
+      }
+
+      .gantt-hint {
+        margin: 0 0 10px;
+      }
+
+      .gantt-wrap {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        background: #fff;
+        overflow-x: auto;
+      }
+
+      .gantt-inner {
+        min-width: 640px;
+      }
+
+      .gantt-axis {
+        position: relative;
+        height: 28px;
+        margin-left: 88px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 10px;
+      }
+
+      .gantt-tick {
+        position: absolute;
+        bottom: 2px;
+        transform: translateX(-50%);
+        font-size: 11px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .gantt-row {
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 8px;
+        align-items: stretch;
+        min-height: 52px;
+        margin-bottom: 10px;
+      }
+
+      .gantt-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .gantt-row-label {
+        font-size: 12px;
+        font-weight: 650;
+        padding-top: 14px;
+        color: var(--text);
+      }
+
+      .gantt-track {
+        position: relative;
+        height: 48px;
+        background: #f3f4f6;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+      }
+
+      .gantt-block {
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        border-radius: 6px;
+        overflow: hidden;
+        box-sizing: border-box;
+        padding: 4px 6px;
+        font-size: 10px;
+        line-height: 1.2;
+        color: #fff;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        min-width: 4px;
+      }
+
+      .gantt-block-title {
+        font-weight: 650;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .gantt-block-time {
+        opacity: 0.95;
+        font-size: 9px;
+        margin-top: 2px;
       }
     </style>
   </head>
@@ -200,9 +370,23 @@
 
         <section class="card">
           <h2>Eventos cadastrados (brutos)</h2>
-          <div id="lista-eventos" class="muted">Carregando…</div>
+          <div class="eventos-scroll">
+            <div id="lista-eventos" class="muted">Carregando…</div>
+          </div>
         </section>
       </div>
+
+      <section class="card">
+        <h2>Distribuição por salas</h2>
+        <div id="salas-resumo" class="salas-resumo muted">Carregando…</div>
+        <div id="grade-salas" class="salas-board"></div>
+      </section>
+
+      <section class="card gantt-card">
+        <h2>Diagrama de alocação (Gantt)</h2>
+        <p class="muted gantt-hint">Faixa de tempo exibida: 08:00 às 20:00.</p>
+        <div id="gantt-root" class="gantt-wrap"></div>
+      </section>
     </main>
 
     <script src="/script.js"></script>
