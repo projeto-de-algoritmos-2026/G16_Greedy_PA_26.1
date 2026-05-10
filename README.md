@@ -73,5 +73,5 @@ O servidor local iniciará na porta **5000**. Abra no navegador: `http://localho
 
 ## Outros
 
-- **Vídeo da apresentação:** 
+- **Vídeo da apresentação:** https://youtu.be/Yz96M-y2a5U
 - Estrutura útil do repositório: `app.py` (rotas REST), `backend/interval_partitioning.py` (lógica do Algoritmo Guloso), `backend/min_heap.py` (Implementação raiz do Min-Heap), `backend/db.py` (Comandos SQLite nativos), `frontend/script.js` (Lógica e montagem nativa do Gantt em tela).
