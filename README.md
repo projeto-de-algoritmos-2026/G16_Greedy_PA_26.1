@@ -14,7 +14,7 @@ Conteúdo da Disciplina: Algoritmos Ambiciosos<br>
 
 O **Gerenciamento de Salas de Aula** é um sistema web projetado para otimizar a alocação de salas em uma faculdade, garantindo que todas as disciplinas ocorram utilizando o menor número possível de salas.
 
-O projeto possui um forte apelo pedagógico e prático, destacando-se pelo desenvolvimento de algoritmos e estruturas de dados fundamentais:
+O projeto possui um forte apelo pedagógico e prático, de maneira simples e eficiente:
 
 1. **Algoritmo Guloso (Interval Partitioning)** — O coração do projeto é a implementação da abordagem gulosa para o Problema de Particionamento de Intervalos. Ordenando as disciplinas por horário de início, o algoritmo as aloca iterativamente na sala que desocupar mais cedo (ou cria uma nova, se necessário).
 2. **Min-Heap (Fila de Prioridade) Feita do Zero** — Para atingir a eficiência ideal de \( O(N \log N) \), o algoritmo utiliza um **Min-Heap** (`backend/min_heap.py`) construído integralmente do zero no código fonte, sem o uso de bibliotecas prontas (como o módulo `heapq` nativo do Python). A estrutura gerencia dinamicamente qual sala estará livre mais cedo através de implementações manuais de *heapify*, *sift up* e *sift down*.
